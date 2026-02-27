@@ -809,3 +809,22 @@ class ContentAgentToolProvider;
 #endif
 ```
 
+---
+
+<a id="BS-052"></a>
+
+## ✅ Use `assert_no_deps` for `core/` Targets
+
+**When creating a `core/` component directory that must be platform-independent, add `assert_no_deps` in the BUILD.gn target** to enforce at build time that core code never accidentally depends on content-layer APIs. This maintains the separation needed for iOS and other platforms.
+
+```gn
+# ✅ CORRECT - enforces no content-layer dependencies
+source_set("core") {
+  sources = [ ... ]
+  deps = [ ... ]
+  assert_no_deps = [ "//content/public/*" ]
+}
+```
+
+This pairs with [ARCH-037](architecture.md#ARCH-037) (layered component structure) — `assert_no_deps` is the enforcement mechanism for the architectural rule.
+

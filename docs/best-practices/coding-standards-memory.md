@@ -350,7 +350,12 @@ scraper_.AsyncCall(&ContentScraper::Process).WithArgs(html);
 
 ## ✅ Explicitly Specify `base::TaskPriority` in Thread Pool Tasks
 
-**When posting tasks to the thread pool, explicitly specify `base::TaskPriority` and shutdown behavior** rather than relying on defaults. Use `BEST_EFFORT` for non-urgent work and `SKIP_ON_SHUTDOWN` when work can be safely abandoned.
+**When posting tasks to the thread pool, explicitly specify `base::TaskPriority` and shutdown behavior** rather than relying on defaults. Use `SKIP_ON_SHUTDOWN` when work can be safely abandoned.
+
+**Choose the right priority:**
+- `BEST_EFFORT` — Only for true background work with **no user-visible impact** (pre-caching, cleanup, analytics). Do not use for work that affects UI responsiveness.
+- `USER_VISIBLE` — Default choice for work the user might notice (database reads, network requests for visible content).
+- `USER_BLOCKING` — For work the user is actively waiting for (e.g., blocking a UI interaction).
 
 ```cpp
 // ❌ WRONG - implicit priority
