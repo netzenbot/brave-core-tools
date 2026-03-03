@@ -1084,3 +1084,27 @@ const base::TimeDelta kAnimationDuration = base::Milliseconds(200);
 // ✅ CORRECT - compile-time constant
 constexpr base::TimeDelta kAnimationDuration = base::Milliseconds(200);
 ```
+
+---
+
+<a id="CS-064"></a>
+
+## ❌ Don't Commit Commented-Out Code
+
+**Remove commented-out code, dead `#include` lines, and development leftovers before merging.** Commented-out code adds noise, confuses future readers, and is never cleaned up. If the code might be needed later, it lives in version control history.
+
+```cpp
+// ❌ WRONG - dead code left in
+// #include "brave/components/old_feature/old_header.h"
+// void OldMethod() { ... }
+
+// ✅ CORRECT - remove entirely before merging
+```
+
+---
+
+<a id="CS-065"></a>
+
+## ✅ Clean Up All Dead Code When Removing Features
+
+**When removing a feature flag, model, or script, also remove all associated dead code:** unused helper functions, orphaned UI strings from `.grdp` files, related constants, and utility functions that were only referenced by the removed code. Leaving dead code behind creates maintenance burden and confusion.
